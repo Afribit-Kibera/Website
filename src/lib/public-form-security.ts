@@ -7,9 +7,8 @@ export class FormRequestError extends Error {
 
 // Submissions allowed per IP every 15 minutes. Field visits are higher because
 // partners often send several from one office or a shared mobile-network IP.
-const formLimits = { contact: 5, newsletter: 5, 'field-visit': 20 } as const
+const formLimits = { contact: 5, newsletter: 5, 'field-visit': 20, 'enterprise-interview': 20 } as const
 const limiters = new Map<number, RateLimiterMemory>()
-const maxBodyBytes = 32 * 1024
 const incrementWithExpiry = "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end; return n"
 
 export function assertFormOrigin(request: Request) {
@@ -20,7 +19,7 @@ export function assertFormOrigin(request: Request) {
   if (request.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase() !== 'application/json') throw new FormRequestError('Use JSON for this request.', 415)
 }
 
-export async function readFormJson(request: Request): Promise<unknown> {
+export async function readFormJson(request: Request, maxBodyBytes = 32 * 1024): Promise<unknown> {
   if (Number(request.headers.get('content-length')) > maxBodyBytes) throw new FormRequestError('Your message is too large.', 413)
   if (!request.body) throw new FormRequestError('A form is required.', 400)
   const reader = request.body.getReader()
