@@ -15,6 +15,9 @@ export default async function AdminHomePage() {
         <Link href="/admin/field-visits" className="mt-6 inline-flex rounded-xl border border-bitcoin/30 bg-bitcoin/10 px-4 py-2.5 text-sm font-semibold text-bitcoin-light transition-colors hover:bg-bitcoin/20">
           View field visit questionnaires
         </Link>
+        <Link href="/admin/enterprise-interviews" className="mt-4 inline-flex rounded-xl border border-bitcoin/30 bg-bitcoin/10 px-4 py-2.5 text-sm font-semibold text-bitcoin-light transition-colors hover:bg-bitcoin/20">
+          View business foundations interviews
+        </Link>
       </section>
 
       <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">

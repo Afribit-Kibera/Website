@@ -145,7 +145,7 @@ export function Header() {
 
   const close = () => setMobileOpen(false)
 
-  if (pathname === '/education' || pathname === '/studio' || pathname.startsWith('/studio/') || pathname === '/field-visit') return null
+  if (pathname === '/education' || pathname === '/studio' || pathname.startsWith('/studio/') || pathname === '/field-visit' || pathname === '/business-foundations') return null
 
   return (
     <>

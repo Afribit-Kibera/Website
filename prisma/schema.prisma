@@ -404,3 +404,44 @@ enum FieldVisitFormType {
   NEW_BENEFICIARY
   FOLLOW_UP
 }
+
+// Three independent visits linked by a private 256-bit return-link token.
+model EnterpriseInterview {
+  id              String   @id @default(uuid())
+  tokenHash       String   @unique
+  businessName    String
+  participantName String
+  interviewer     String
+  location        String
+  createdAt       DateTime @default(now())
+  sessions        EnterpriseInterviewSession[]
+
+  @@map("enterprise_interviews")
+}
+
+model EnterpriseInterviewSession {
+  id                 String   @id
+  interviewId        String
+  sessionNumber      Int
+  formVersion        Int
+  metadata           Json
+  consent            Json
+  visitDate          DateTime @db.Date
+  reportingMonth     String
+  answers            Json
+  evidenceNote       String   @db.Text
+  answersDigest      String
+  notificationStatus String   @default("PENDING")
+  notificationId     String?
+  notificationError  String?
+  notificationTries  Int      @default(0)
+  lastAttemptAt      DateTime?
+  notifiedAt         DateTime?
+  createdAt          DateTime @default(now())
+  interview          EnterpriseInterview @relation(fields: [interviewId], references: [id], onDelete: Restrict)
+
+  @@unique([interviewId, sessionNumber])
+  @@index([notificationStatus])
+  @@index([createdAt])
+  @@map("enterprise_interview_sessions")
+}
