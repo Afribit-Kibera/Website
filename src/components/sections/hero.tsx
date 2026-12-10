@@ -11,12 +11,29 @@ import { Container } from '@/components/layout/container'
 import { TextReveal } from '@/components/ui/text-reveal'
 import { fadeInUp, staggerContainer } from '@/lib/motion'
 
+// Web encodes of the hero loop (no audio), a small fraction of the 23 MB original.
+const HERO_VIDEO = { small: '/Videos/web/home-hero-720.mp4', large: '/Videos/web/home-hero-1280.mp4' }
+const HERO_POSTER = '/Images/web/home-hero-poster.webp'
+
+/** The hero loop for this screen, or null on data saver: the poster stays and nothing downloads. */
+function heroVideoSource(): string | null {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  if (connection?.saveData) return null
+  return window.matchMedia('(min-width: 768px)').matches ? HERO_VIDEO.large : HERO_VIDEO.small
+}
+
 export function HeroSection() {
   const shouldReduceMotion = useReducedMotionPreference()
   const videoRef = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
+    // The source is chosen on the client (screen size, data saver); the server renders the poster only.
+    if (!video.getAttribute('src')) {
+      const source = heroVideoSource()
+      if (!source) return
+      video.src = source
+    }
     if (shouldReduceMotion) video.pause()
     else void video.play().catch(() => {})
   }, [shouldReduceMotion])
@@ -27,13 +44,14 @@ export function HeroSection() {
       <video
         ref={videoRef}
         autoPlay={!shouldReduceMotion}
-        poster="/Images/Hero section video background fallback.png"
+        poster={HERO_POSTER}
+        preload="metadata"
         muted
         loop
         playsInline
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"
         style={{ transform: 'scale(1)', transformOrigin: '68% 42%' }}
-        src="/Videos/Home hero section video.mp4"
       />
       {/* Left-to-right fade: solid on left, fades to nothing on right */}
       <div className="absolute inset-0 bg-gradient-to-r from-bg-base from-[40%] via-bg-base/70 via-[65%] to-bg-base/0" />
