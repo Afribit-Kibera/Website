@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation'
 
 const QUICK_LINKS = [
   { href: '/about', label: 'About Afribit' },
+  { href: '/app', label: 'Get the Afribit app' },
   { href: '/programs/merchants', label: 'Merchant Program' },
   { href: '/merchants', label: 'Merchants', external: false },
   { href: '/builders', label: 'Afribit Builders' },
