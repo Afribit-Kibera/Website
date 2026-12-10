@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import {
   Menu, X, Compass, Layers, MapPin, Users, MessageSquare,
-  Twitter, Instagram, Youtube, ExternalLink, ArrowRight, Code2, Headphones,
+  Twitter, Instagram, Youtube, ExternalLink, ArrowRight, Code2, Headphones, Smartphone,
 } from 'lucide-react'
 import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import { cn } from '@/lib/utils'
@@ -19,12 +19,24 @@ const DESKTOP_LINKS = [
   { href: '/programs', label: 'Programs' },
   { href: '/merchants', label: 'Merchants' },
   { href: '/builders', label: 'Builders' },
+  { href: '/app', label: 'App' },
   { href: '/studio', label: 'Studio', icon: Headphones },
   { href: '/community', label: 'Community' },
   { href: '/contact', label: 'Contact' },
 ]
 
 const MOBILE_CARDS = [
+  {
+    href: '/app',
+    label: 'Get the Afribit app',
+    desc: 'Wallet, Chat & Mesh for Android',
+    icon: Smartphone,
+    span: 'full' as const,
+    iconBg: 'bg-bitcoin/10',
+    iconColor: 'text-bitcoin',
+    border: 'border-bitcoin/20',
+    glow: 'bg-bitcoin/10',
+  },
   {
     href: '/studio',
     label: 'Afribit Studio',

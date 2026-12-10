@@ -155,6 +155,8 @@ body {
   min-height: 100vh;
   max-width: 100vw;
   overflow-x: hidden;
+  /* clip hides sideways overflow without making body a scroll container, so position: sticky works. */
+  overflow-x: clip;
   background:
     radial-gradient(circle at top left, rgba(247, 147, 26, 0.09), transparent 34rem),
     radial-gradient(circle at top right, rgba(0, 135, 81, 0.08), transparent 32rem),
