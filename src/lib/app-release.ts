@@ -1,17 +1,17 @@
 // The current public Afribit app release. Update this file (and the files on
 // the download server) together when a new version ships.
 
-export const APP_DOWNLOAD_BASE = 'https://clans.afribit.africa/download/os'
+export const APP_DOWNLOAD_BASE = 'https://get.afribit.africa/os'
 
 export const appRelease = {
   version: '1.0.0',
   versionCode: 10000,
   releasedOn: '2026-12-10',
   fileName: 'afribit-1.0.0-arm64.apk',
-  sizeMb: 0,
-  sha256: '',
+  sizeMb: 102,
+  sha256: 'bc343b09124c25fcb447594313ed70e5d985567eddcd143fd751a58a84edecf5',
   // SHA-256 fingerprint of the certificate every official Afribit APK is signed with.
-  signer: '',
+  signer: 'BE:1B:A3:33:E5:D4:CE:9F:98:0D:C1:07:E6:C7:1F:FB:48:94:60:C9:E8:F0:A6:6A:8A:00:DF:6A:E0:C4:19:92',
   minAndroid: 'Android 8.0 or newer',
   abi: '64-bit phones (arm64)',
   packageName: 'africa.afribit.os',

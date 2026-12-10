@@ -160,7 +160,7 @@
 }
 .app-phone-screen {
   position: relative;
-  aspect-ratio: 750 / 1624;
+  aspect-ratio: 1080 / 2400;
   overflow: hidden;
   border-radius: 34px;
   background: var(--app-cream);

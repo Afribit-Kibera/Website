@@ -115,7 +115,7 @@ const characters = [
 const installSteps = [
   {
     title: 'Download the APK',
-    copy: 'Tap the download button on your Android phone. The file is about the size of a few photos.',
+    copy: `Tap the download button on your Android phone. The file is about ${appRelease.sizeMb} MB, so use Wi-Fi or the Afribit Mesh if you can.`,
   },
   {
     title: 'Allow the install',
@@ -126,8 +126,8 @@ const installSteps = [
     copy: 'Open the downloaded file and tap Install. Afribit appears on your home screen.',
   },
   {
-    title: 'Already had a test version?',
-    copy: 'If you installed an early preview, uninstall it first. Previews were signed differently and Android will not update over them.',
+    title: 'Tested the preview?',
+    copy: 'Afribit installs next to “Afribit Preview”. If you made a wallet in the preview, write down its recovery words before you remove the preview.',
   },
 ]
 
