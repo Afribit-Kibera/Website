@@ -94,7 +94,14 @@
   gap: 8px;
 }
 .app-hero-facts li + li::before {
-  content: '';
+  content: none;
+}
+@media (min-width: 640px) {
+  .app-hero-facts li + li::before {
+    content: '';
+  }
+}
+.app-hero-facts li + li::before {
   width: 4px;
   height: 4px;
   border-radius: 50%;
