@@ -23,7 +23,7 @@ export function AboutVideo() {
             {!playing ? (
               <>
                 <Image
-                  src="/Images/Hero section video background fallback.png"
+                  src="/Images/web/home-hero-poster.webp"
                   alt="Play Afribit Explanation Video"
                   fill
                   className="object-cover"
